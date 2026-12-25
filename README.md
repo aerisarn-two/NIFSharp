@@ -73,7 +73,8 @@ redistributed as such.
 
 ## Installing
 
-Published to GitHub Packages, so the feed has to be named in a `nuget.config`
+For versions on NuGet.org use `dotnet add package NIFSharp`.
+For GitHub Packages, name the feed in a `nuget.config`
 beside your solution:
 
 ```xml
@@ -101,3 +102,9 @@ environment.
 Tagging is the trigger. `git tag v1.2.3 && git push origin v1.2.3` builds, tests,
 packs, publishes to GitHub Packages and creates a release carrying the assembly
 and the `.nupkg`. `workflow_dispatch` does everything except publish.
+
+To publish the same package to NuGet.org on tag pushes, register a Trusted
+Publishing policy for `aerisarn-two/NIFSharp`, workflow `release.yml`,
+environment `nuget`, allowing new packages and versions of `NIFSharp`.
+The default NuGet profile is `aerisarn`. Set the Actions repository variable
+`NUGET_USER` to override it or to enable a fork with its own policy.
